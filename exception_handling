@@ -1,0 +1,21 @@
+def modify_file(input_file, output_file):
+    with open(input_file, "r", encoding="utf-8") as f:
+        content = f.read()
+
+    # Example modification: make text uppercase
+    modified_content = content.upper()
+
+    with open(output_file, "w", encoding="utf-8") as f:
+        f.write(modified_content)
+
+
+if __name__ == "__main__":
+    filename = input("Enter the name of the file to read: ")
+
+    try:
+        modify_file(filename, "output.txt")
+        print("Modified file has been saved as 'output.txt'")
+    except FileNotFoundError:
+        print(f"Error: The file '{filename}' was not found.")
+    except IOError:
+        print(f"Error: Could not read or write to the file '{filename}'.")
